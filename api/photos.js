@@ -81,9 +81,7 @@ export default async function handler(request, response) {
     }
 
     const photos = imagePaths.map((path) => {
-      const { data } = storage.from(bucketName).getPublicUrl(path, {
-        transform: { width: 1000, height: 750, resize: "contain" },
-      });
+      const { data } = storage.from(bucketName).getPublicUrl(path);
       return { path, url: data.publicUrl };
     });
 
