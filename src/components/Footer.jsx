@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useAdmin } from "../admin/AdminContext";
 
 function Footer() {
@@ -75,91 +76,93 @@ function Footer() {
         © Anderw React Blog
       </button>
 
-      {isLoginOpen && (
-        <div
-          className="admin-modal-backdrop"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setIsLoginOpen(false);
-            }
-          }}
-        >
-          <section
-            aria-labelledby="admin-login-title"
-            aria-modal="true"
-            className="admin-modal"
-            role="dialog"
+      {isLoginOpen &&
+        createPortal(
+          <div
+            className="admin-modal-backdrop"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) {
+                setIsLoginOpen(false);
+              }
+            }}
           >
-            <button
-              aria-label="Close administrator dialog"
-              className="admin-modal-close"
-              type="button"
-              onClick={() => setIsLoginOpen(false)}
+            <section
+              aria-labelledby="admin-login-title"
+              aria-modal="true"
+              className="admin-modal"
+              role="dialog"
             >
-              ×
-            </button>
-            <p className="album-eyebrow">PRIVATE ACCESS</p>
-            <h2 id="admin-login-title">
-              {isAdmin ? "Administrator" : "Admin login"}
-            </h2>
-            {isAdmin ? (
-              <>
-                <p className="admin-session-message">
-                  You are signed in. You can now manage album photos.
-                </p>
-                <button
-                  className="admin-button admin-button-secondary"
-                  disabled={isSubmitting}
-                  type="button"
-                  onClick={handleLogout}
-                >
-                  {isSubmitting ? "Signing out..." : "Sign out"}
-                </button>
-              </>
-            ) : (
-              <form className="admin-login-form" onSubmit={handleSubmit}>
-                <label>
-                  Username
-                  <input
-                    autoComplete="username"
-                    autoFocus
-                    onChange={(event) => setUsername(event.target.value)}
-                    required
-                    value={username}
-                  />
-                </label>
-                <label>
-                  Password
-                  <input
-                    autoComplete="current-password"
-                    onChange={(event) => setPassword(event.target.value)}
-                    required
-                    type="password"
-                    value={password}
-                  />
-                </label>
-                {error && (
-                  <p className="admin-form-error" role="alert">
-                    {error}
+              <button
+                aria-label="Close administrator dialog"
+                className="admin-modal-close"
+                type="button"
+                onClick={() => setIsLoginOpen(false)}
+              >
+                ×
+              </button>
+              <p className="album-eyebrow">PRIVATE ACCESS</p>
+              <h2 id="admin-login-title">
+                {isAdmin ? "Administrator" : "Admin login"}
+              </h2>
+              {isAdmin ? (
+                <>
+                  <p className="admin-session-message">
+                    You are signed in. You can now manage album photos.
                   </p>
-                )}
-                <button
-                  className="admin-button"
-                  disabled={isSubmitting}
-                  type="submit"
-                >
-                  {isSubmitting ? "Signing in..." : "Sign in"}
-                </button>
-              </form>
-            )}
-            {isAdmin && error && (
-              <p className="admin-form-error" role="alert">
-                {error}
-              </p>
-            )}
-          </section>
-        </div>
-      )}
+                  <button
+                    className="admin-button admin-button-secondary"
+                    disabled={isSubmitting}
+                    type="button"
+                    onClick={handleLogout}
+                  >
+                    {isSubmitting ? "Signing out..." : "Sign out"}
+                  </button>
+                </>
+              ) : (
+                <form className="admin-login-form" onSubmit={handleSubmit}>
+                  <label>
+                    Username
+                    <input
+                      autoComplete="username"
+                      autoFocus
+                      onChange={(event) => setUsername(event.target.value)}
+                      required
+                      value={username}
+                    />
+                  </label>
+                  <label>
+                    Password
+                    <input
+                      autoComplete="current-password"
+                      onChange={(event) => setPassword(event.target.value)}
+                      required
+                      type="password"
+                      value={password}
+                    />
+                  </label>
+                  {error && (
+                    <p className="admin-form-error" role="alert">
+                      {error}
+                    </p>
+                  )}
+                  <button
+                    className="admin-button"
+                    disabled={isSubmitting}
+                    type="submit"
+                  >
+                    {isSubmitting ? "Signing in..." : "Sign in"}
+                  </button>
+                </form>
+              )}
+              {isAdmin && error && (
+                <p className="admin-form-error" role="alert">
+                  {error}
+                </p>
+              )}
+            </section>
+          </div>,
+          document.body,
+        )}
     </footer>
   );
 }

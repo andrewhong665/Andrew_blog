@@ -1002,10 +1002,16 @@ body {
 .admin-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  width: 100vw;
+  z-index: 1000;
   display: grid;
   place-items: center;
-  padding: 1rem;
+  overflow-y: auto;
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
   background: rgb(0 0 0 / 72%);
   backdrop-filter: blur(6px);
 }
@@ -1013,12 +1019,17 @@ body {
 .admin-modal {
   position: relative;
   width: min(100%, 26rem);
-  padding: 2rem;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  margin: auto;
+  padding: clamp(1.25rem, 5vw, 2rem);
   color: #f8fafc;
   background: linear-gradient(145deg, #111d3c, #080f23);
   border: 1px solid rgb(191 219 254 / 22%);
   border-radius: 1rem;
   box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .admin-modal h2 {
@@ -1052,6 +1063,7 @@ body {
   padding: 0.7rem 0.8rem;
   color: #0f172a;
   font: inherit;
+  font-size: max(1rem, 16px);
   background: #fff;
   border: 1px solid #94a3b8;
   border-radius: 0.45rem;
